@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>00A_数字摄影测量12分论述题精炼母题库</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+  body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.75; max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+  .nav-bar { margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #21262d; }
+  .nav-bar a { color: #00ff80; text-decoration: none; font-weight: 600; font-size: 0.95em; }
+  h1, h2, h3 { color: #58a6ff; border-bottom: 1px solid #21262d; padding-bottom: 6px; margin-top: 28px; }
+  h1 { color: #00ff80; font-size: 1.7em; }
+  table { border-collapse: collapse; width: 100%; margin: 18px 0; display: block; overflow-x: auto; }
+  th, td { border: 1px solid #30363d; padding: 10px 14px; text-align: left; min-width: 110px; }
+  th { background: #161b22; color: #58a6ff; }
+  tr:nth-child(even) { background: #12171f; }
+  code { background: #161b22; color: #ff7b72; padding: 2px 6px; border-radius: 4px; }
+  blockquote { border-left: 4px solid #00b4ff; background: #161b22; margin: 16px 0; padding: 10px 16px; color: #8b949e; }
+  strong { color: #ffa657; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 6px 0; }
+</style>
+<link rel="stylesheet" href="../assets/review-ui.css">
+<script defer src="../assets/review-ui.js"></script>
+</head>
+<body>
+<div class="nav-bar"><a href="../index.html">← 返回复习总目录</a></div>
+<div id="content"></div>
+<script type="text/plain" id="md-raw"># 00A 数字摄影测量 12 分论述题精炼母题库
+
+> **题型说明**：期末取消纯计算题后，新增 **1 道 12 分论述题**。本题库精选 7 道高频母题，**每题严格控制在 250～350 字、4～5 个加粗踩分点（每点 2～3 分，合计 12 分）**，确保考场 10 分钟内完整写完并拿满采分点。
+> **背诵自测说明**：点击页面顶部「**背诵自测模式**」开关可遮盖参考答案，先默写踩分关键词再点击揭晓核对。
+
+---
+
+### 论述题 1：试论述影像匹配的核心机理（对比灰度匹配、特征匹配与 SGM），并重点说明影像金字塔与核线约束在提速抗噪中的作用。（12 分）
+
+**【作答要求】**：结构清晰、紧扣关键词，建议考场用时 8～10 分钟。
+
+> **【12 分精炼采分答案】**
+> 1. **灰度匹配（NCC 与 LSM）**（3 分）：以窗口灰度相似性为准则。NCC 具线性辐射不变性但抗几何畸变弱；LSM 联合求解辐射与仿射几何参数，精度达 0.01～0.1 像素，需良好初值。
+> 2. **特征匹配与 SGM 对比**（3 分）：特征匹配（SIFT）提取旋转尺度不变描述子，适于大倾角稀疏匹配；SGM 基于像素代价与多方向动态规划能量优化，兼顾效率与精度，适于稠密匹配。
+> 3. **影像金字塔分层策略**（3 分）：经低通滤波与降采样构建多分辨率塔，由粗到精传递视差初值。顶层获大拉入范围并抑重复纹理误匹配，底层微调精化，化解窗口矛盾并大幅提速。
+> 4. **核线几何约束作用**（3 分）：利用定向参数将搜索严格限定在同名核线上，使二维全图搜索降为一维直线搜索，复杂度由 $O(N^2)$ 降至 $O(N)$，显著剔除粗差。
+
+---
+
+### 论述题 2：详述核线几何的共面条件本质、将二维匹配搜索降为一维的机理及数字核线影像重采样的完整流程。（12 分）
+
+**【作答要求】**：需阐明共面条件与核面不变量逻辑，分点作答。
+
+> **【12 分精炼采分答案】**
+> 1. **核面与核线共面本质**（3 分）：左右摄影中心 $S_1, S_2$ 与物点 $P$ 构成核平面，其与左右像面交线即同名核线。共面条件方程 $\mathbf{B}\cdot(\mathbf{S}_1\mathbf{a}_1\times\mathbf{S}_2\mathbf{a}_2)=0$ 严格约束基线与同名光线共面。
+> 2. **二维降一维检索机理**（3 分）：左像点唯一确定核平面，右同名点必落在对应同名核线上（基线系中满足核线不变量 $Y_1/Z_1 = Y_2/Z_2 = K$），直接将全图二维盲搜降为沿核线一维搜索，极大减少误匹配。
+> 3. **数字核线重采样流程**（3 分）：① 由定向元素构建平行于基线的水平辅助系；② 建立原片与核线影像间的中心投影共线或单应映射；③ 按核线像元反投原片并双线性重采样，使同名核线共行（$q \equiv 0$）。
+> 4. **核心工程价值**（3 分）：彻底消除上下视差，既满足人眼舒适立体观测，又为 SGM 稠密匹配提供天然行对齐条件。
+
+---
+
+### 论述题 3：阐述传统 DOM 与真正射影像（TDOM）的本质区别，分析高大建筑物产生投影差与重影鬼影的成因及 TDOM 的解决机理。（12 分）
+
+**【作答要求】**：须对比驱动模型差异，讲清重影机理与补偿流程。
+
+> **【12 分精炼采分答案】**
+> 1. **驱动模型本质区别**（3 分）：传统 DOM 由滤除地物的裸地 DEM 驱动，仅改正地表高程起伏；TDOM 由包含建筑三维轮廓的 DSM 或 DBM 驱动，实现地物与地表的统一垂直正射纠正。
+> 2. **投影差与重影成因**（3 分）：裸地 DEM 缺失楼高 $\Delta h$，未改正屋顶辐射位移导致高楼倾倒遮挡街道；反解法遍历真实屋顶与被遮挡地面盲区时均反投命中同一屋顶像素，产生双重重影鬼影。
+> 3. **Z-buffer 遮挡检测机制**（3 分）：TDOM 依据高精度 DSM，利用深度缓冲器比较摄影光线距离，精准识别高楼遮挡的地面盲区并置为空白，严禁填入屋顶伪纹理，从根源消除鬼影。
+> 4. **多视补偿与匀光镶嵌**（3 分）：利用高重叠多视影像，自动搜索盲区在相邻从片中无遮挡的最佳视角提取真实地面纹理填补，经 Wallis 匀光与绕建筑最佳接缝线镶嵌输出 TDOM。
+
+---
+
+### 论述题 4：试论述光束法区域网平差与 GNSS/POS 辅助空中三角测量的核心原理，说明其在稀少或无控条件下抑制高程“碗状变形”的机理。（12 分）
+
+**【作答要求】**：兼顾经典共线平差逻辑、自检校与 POS 误差抑制作用。
+
+> **【12 分精炼采分答案】**
+> 1. **共线方程整体联解**（3 分）：光束法以一束摄影光线为平差单元，按共线方程联立全网像点误差方程，经舒尔补消去加密点未知数构造改化法方程，同步解算全网外方位元素与加密点坐标，理论最严密。
+> 2. **相机参数自检校**（3 分）：在共线方程中增设焦距、主点偏移及径向切向畸变等附加参数，与外方位元素同网联合估计，消除非量测相机内参不稳与镜头畸变引起的系统变形。
+> 3. **GNSS/POS 辅助融合**（3 分）：将机载差分 GNSS 摄站坐标与 IMU 姿态作为带权先验观测纳入平差，顾及偏心距与漂移参数，实现像方约束与物理定位的紧耦合。
+> 4. **抑制“碗状变形”机理**（3 分）：无控下残余畸变与传递误差二次累积易致网中下凹、边缘翘曲的高程碗状变形；GNSS/POS 提供均匀摄站绝对基准，截断误差累积并有效抑制翘曲。
+
+---
+
+### 论述题 5：对比立体像对经典两步定向（内定向、相对定向、绝对定向）与一步法光束平差的数学流程、自由度条件及内在几何联系。（12 分）
+
+**【作答要求】**：须准确列出各阶段核心方程与自由度常数，阐明衔接关系。
+
+> **【12 分精炼采分答案】**
+> 1. **内定向与相对定向自由度**（3 分）：内定向经框标仿射变换（6 参数）恢复像主点与内参；相对定向无需控制点，依据共面条件消除上下视差，用最少 5 对（标准 6 对）同名像点解 5 个相对定向元素，建立自由立体模型。
+> 2. **绝对定向与自由度**（3 分）：经 7 参数三维正形相似变换（1 尺度、3 旋转、3 平移）纳入地面系，最少需 2 个平高点与 1 个高程点（不共线，共 7 个已知分量），经重心化解耦完成归化。
+> 3. **两步与一步法联系**（3 分）：两步法将空三拆为“共面建网 + 相似归化”，为整体平差提供必收敛初值；一步法光束平差跳过模型阶段，直接以共线方程联合平差求解。
+> 4. **精度与适用对比**（3 分）：两步法存在前步误差传递且定权不严密，适于单像对测图；一步法顾及全网权阵且无中间损失，是现代区域网主流。
+
+---
+
+### 论述题 6：论述数字摄影测量 4D 产品（DSM、DEM、DOM、DLG）的生产衔接流程、点云滤波转化机理及产品间协同关系。（12 分）
+
+**【作答要求】**：重点写清从点云滤波剔除非地面点到产品相互衍生闭环。
+
+> **【12 分精炼采分答案】**
+> 1. **DSM 与点云滤波得 DEM**（3 分）：空三后经 SGM 密集匹配生成三维点云，直接内插含房屋树木的 DSM；再经坡度或渐进三角网点云滤波剔除非地面点，仅用地面点内插裸地 DEM。
+> 2. **高程驱动 DOM 与 TDOM**（3 分）：联合定向参数、原片与高程模型行数字微分纠正。裸地 DEM 驱动生成传统 DOM；城市高楼区则用 DSM 结合 Z-buffer 遮挡检测与多视补偿生成 TDOM。
+> 3. **立体与正射联动采 DLG**（3 分）：数字线划图（DLG）既可在定向立体像对或实景 Mesh 上三维矢量采编，也可在 DOM/TDOM 上矢量化并叠加 DEM 赋高程，经拓扑检查入库。
+> 4. **4D 产品协同转化闭环**（3 分）：密集点云生 DSM，滤波降维转 DEM，高程模型支承 DOM/TDOM，正射与立体共促 DLG；反之 DLG 特征线可强约束精化 DEM。
+
+---
+
+### 论述题 7：试论述数字高程模型（DEM）由离散点构建规则格网的常用内插方法、Grid 与 TIN 数据结构的对比及地形保真控制策略。（12 分）
+
+**【作答要求】**：需涵盖内插思想、结构优缺点及断裂线保真处理。
+
+> **【12 分精炼采分答案】**
+> 1. **格网建模常用内插方法**（3 分）：移动曲面法局部拟合二次曲面取常数项，适于密集点云；多面函数法核曲面全局叠加，适于稀疏点；有限元法带平滑约束整体平差；先构 TIN 再平面插值快且保特征，为工程主流。
+> 2. **Grid 与 TIN 结构对比**（3 分）：Grid 隐式存平面坐标，内存小、滤波与 DOM 查值极快，但易钝化微地貌；TIN 直接连接原始点与特征线，保真度高，但需存拓扑、体积大且编辑复杂。
+> 3. **断裂线地形保真策略**（3 分）：构 TIN 时将山脊、陡坎等断裂线作强约束边嵌入，严禁三角形跨越；有限元内插采用“跌落法”按断裂线划分子区，隔离两侧数据互不平滑。
+> 4. **精度规律与质检方法**（3 分）：依 Tempfli 公式，双线性比线性内插概括误差更小；成果须用野外独立检查点算高程 RMSE 并套合等高线检核。</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const raw = document.getElementById("md-raw").textContent;
+    const codeMasks = [];
+    const mathBlocks = [];
+    const mathInlines = [];
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    let safe = raw.replace(/```[\s\S]*?```|`[^`\n]+`/g, function(m) {
+      const id = "KATEXCODEMASK" + codeMasks.length + "END";
+      codeMasks.push(m);
+      return id;
+    });
+
+    safe = safe.replace(/\$\$([\s\S]*?)\$\$/g, function(m) {
+      const id = "KATEXMATHBLOCK" + mathBlocks.length + "END";
+      mathBlocks.push(m);
+      return id;
+    });
+    safe = safe.replace(/\$([^\$\n]+?)\$/g, function(m) {
+      const id = "KATEXMATHINLINE" + mathInlines.length + "END";
+      mathInlines.push(m);
+      return id;
+    });
+
+    safe = safe.replace(/KATEXCODEMASK(\d+)END/g, function(_, i) {
+      return codeMasks[Number(i)];
+    });
+
+    let html = marked.parse(safe);
+
+    html = html.replace(/KATEXMATHBLOCK(\d+)END/g, function(_, i) {
+      return escapeHtml(mathBlocks[Number(i)]);
+    });
+    html = html.replace(/KATEXMATHINLINE(\d+)END/g, function(_, i) {
+      return escapeHtml(mathInlines[Number(i)]);
+    });
+
+    const container = document.getElementById("content");
+    container.innerHTML = html;
+    renderMathInElement(container, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  });
+</script>
+</body>
+</html>

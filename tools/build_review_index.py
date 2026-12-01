@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "static" / "review"
 
 COURSES = [
-    ("photogrammetry", "一", "数字摄影测量学", "Digital Photogrammetry · 期末重构版", "📐", "#58a6ff"),
+    ("photogrammetry", "一", "数字摄影测量学", "Digital Photogrammetry · 12分论述+13分综合重构版", "📐", "#58a6ff"),
     ("gnss", "二", "GNSS 原理与应用", "32 + 36 + 32 考题重构版", "🛰️", "#00ff80"),
     ("remote_sensing", "三", "遥感原理与应用", "Remote Sensing · 机制 / 对比 / 公式 / 大题", "🌍", "#ffa657"),
     ("gis", "四", "地理信息系统原理", "GIS · 期末重构版", "🗺️", "#d2a8ff"),
