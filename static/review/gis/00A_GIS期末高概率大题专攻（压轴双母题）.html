@@ -88,7 +88,7 @@
   }
 
   /* ── SVG 流程图容器 ── */
-  .flow-wrap {
+  .flow-diagram-box {
     background: #11161f;
     border: 1px solid #30363d;
     border-radius: 12px;
@@ -96,7 +96,7 @@
     margin: 18px 0;
     overflow-x: auto;
   }
-  .flow-wrap svg {
+  .flow-diagram-box svg {
     display: block;
     width: 100%;
     min-width: 680px;
@@ -345,16 +345,16 @@
 
 <div class="exam-hero" id="quick-jump">
   <div class="exam-hero-head">
-    <span class="exam-badge">🔥 重点 / 押题</span>
-    <span class="exam-hero-title">期末压轴双母题 · 一键锚点速达</span>
+  <span class="exam-badge">🔥 重点 / 押题</span>
+  <span class="exam-hero-title">期末压轴双母题 · 一键锚点速达</span>
   </div>
   <div class="exam-anchors">
-    <a class="exam-anchor hot" href="#topic-1">🌲 考点一：空间分析综合应用（伐木区选址）</a>
-    <a class="exam-anchor" href="#topic-1-flow">🔀 可视化解题流程图</a>
-    <a class="exam-anchor" href="#topic-1-ext">🧩 矢量算子 &amp; 栅格布尔逻辑</a>
-    <a class="exam-anchor" href="#topic-1-variant">🏞️ 同源变式：湖泊保护区规划</a>
-    <a class="exam-anchor hot" href="#topic-2">🧮 考点二：栅格游程长度编码（RLE）</a>
-    <a class="exam-anchor" href="#rle-lab">🎮 8×8 栅格 RLE 交互自测台</a>
+  <a class="exam-anchor hot" href="#topic-1">🌲 考点一：空间分析综合应用（伐木区选址）</a>
+  <a class="exam-anchor" href="#topic-1-flow">🔀 可视化解题流程图</a>
+  <a class="exam-anchor" href="#topic-1-ext">🧩 矢量算子 &amp; 栅格布尔逻辑</a>
+  <a class="exam-anchor" href="#topic-1-variant">🏞️ 同源变式：湖泊保护区规划</a>
+  <a class="exam-anchor hot" href="#topic-2">🧮 考点二：栅格游程长度编码（RLE）</a>
+  <a class="exam-anchor" href="#rle-lab">🎮 8×8 栅格 RLE 交互自测台</a>
   </div>
 </div>
 
@@ -379,85 +379,57 @@
 
 ### 1.2 可视化解题流程图（考场手绘标准范式）
 
-<div class="flow-wrap">
-  <svg viewBox="0 0 920 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="森林采伐区空间分析解题流程图">
-    <defs>
-      <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
-      </marker>
-      <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00ff80"/>
-      </marker>
-      <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffa657"/>
-      </marker>
-    </defs>
-
-    <!-- 背景分区框 -->
-    <rect x="14" y="14" width="540" height="222" rx="12" fill="rgba(88,166,255,0.05)" stroke="#30363d" stroke-dasharray="6 4"/>
-    <text x="28" y="35" fill="#58a6ff" font-size="13" font-weight="700">分支 A：生态避让扣除（河流 1 km 禁伐带 vs 森林分布）</text>
-
-    <rect x="14" y="252" width="540" height="122" rx="12" fill="rgba(255,166,87,0.05)" stroke="#30363d" stroke-dasharray="6 4"/>
-    <text x="28" y="273" fill="#ffa657" font-size="13" font-weight="700">分支 B：交通可达限定（道路 5 km 运输带）</text>
-
-    <rect x="572" y="14" width="334" height="360" rx="12" fill="rgba(0,255,128,0.05)" stroke="rgba(0,255,128,0.35)" stroke-dasharray="6 4"/>
-    <text x="588" y="35" fill="#00ff80" font-size="13" font-weight="700">汇聚层：叠置求交 → 属性筛选 → 输出成果</text>
-
-    <!-- 分支 A 节点 -->
-    <rect x="30" y="54" width="136" height="54" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
-    <text x="98" y="77" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">河流分布图</text>
-    <text x="98" y="96" text-anchor="middle" fill="#8b949e" font-size="11">原始图层 1（线）</text>
-
-    <rect x="206" y="54" width="156" height="54" rx="8" fill="#1c2230" stroke="#58a6ff" stroke-width="1.6"/>
-    <text x="284" y="76" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="700">生成距河流 1 km</text>
-    <text x="284" y="96" text-anchor="middle" fill="#c9d1d9" font-size="12">缓冲区（Buffer）</text>
-
-    <rect x="30" y="156" width="136" height="54" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
-    <text x="98" y="179" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">森林分布图</text>
-    <text x="98" y="198" text-anchor="middle" fill="#8b949e" font-size="11">原始图层 2（面）</text>
-
-    <rect x="396" y="102" width="142" height="72" rx="8" fill="#1c2230" stroke="#d2a8ff" stroke-width="1.8"/>
-    <text x="467" y="126" text-anchor="middle" fill="#d2a8ff" font-size="14" font-weight="700">叠置（Erase/Overlay）</text>
-    <text x="467" y="145" text-anchor="middle" fill="#c9d1d9" font-size="11.5">扣除河流 1 km 内林区</text>
-    <text x="467" y="163" text-anchor="middle" fill="#8b949e" font-size="11">得「距河 &gt;1km 林区」</text>
-
-    <!-- 分支 A 连线 -->
-    <line x1="166" y1="81" x2="200" y2="81" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
-    <path d="M 362 81 L 380 81 L 380 124 L 390 124" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
-    <path d="M 166 183 L 380 183 L 380 152 L 390 152" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
-
-    <!-- 分支 B 节点 -->
-    <rect x="30" y="294" width="136" height="54" rx="8" fill="#161b22" stroke="#ffa657" stroke-width="1.6"/>
-    <text x="98" y="317" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">道路分布图</text>
-    <text x="98" y="336" text-anchor="middle" fill="#8b949e" font-size="11">原始图层 3（线）</text>
-
-    <rect x="236" y="294" width="220" height="54" rx="8" fill="#1c2230" stroke="#ffa657" stroke-width="1.6"/>
-    <text x="346" y="316" text-anchor="middle" fill="#ffa657" font-size="13" font-weight="700">生成距道路 5 km 缓冲区</text>
-    <text x="346" y="336" text-anchor="middle" fill="#c9d1d9" font-size="12">运输可达带（Buffer）</text>
-
-    <!-- 分支 B 连线 -->
-    <line x1="166" y1="321" x2="230" y2="321" stroke="#ffa657" stroke-width="2" marker-end="url(#arr-orange)"/>
-
-    <!-- 汇聚层节点 -->
-    <rect x="596" y="88" width="286" height="66" rx="8" fill="#1c2230" stroke="#00ff80" stroke-width="1.8"/>
-    <text x="739" y="114" text-anchor="middle" fill="#00ff80" font-size="14" font-weight="700">叠置求交（Overlay / Intersect）</text>
-    <text x="739" y="136" text-anchor="middle" fill="#c9d1d9" font-size="11.5">分支 A 结果 ∩ 分支 B（道路 5 km 缓冲）</text>
-
-    <rect x="596" y="186" width="286" height="72" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
-    <text x="739" y="210" text-anchor="middle" fill="#58a6ff" font-size="14" font-weight="700">属性筛选（Select）</text>
-    <text x="739" y="229" text-anchor="middle" fill="#c9d1d9" font-size="11.5">属于林地 AND 不在河流 1km 缓冲内</text>
-    <text x="739" y="246" text-anchor="middle" fill="#c9d1d9" font-size="11.5">AND 在道路 5km 缓冲区内</text>
-
-    <rect x="616" y="290" width="246" height="62" rx="10" fill="rgba(0,255,128,0.14)" stroke="#00ff80" stroke-width="2.2"/>
-    <text x="739" y="317" text-anchor="middle" fill="#00ff80" font-size="15" font-weight="700">输出：森林采伐图</text>
-    <text x="739" y="338" text-anchor="middle" fill="#e6edf3" font-size="12">（最终适宜采伐区多边形）</text>
-
-    <!-- 汇聚连线 -->
-    <path d="M 538 138 L 566 138 L 566 112 L 590 112" fill="none" stroke="#00ff80" stroke-width="2" marker-end="url(#arr-green)"/>
-    <path d="M 456 321 L 566 321 L 566 134 L 590 134" fill="none" stroke="#00ff80" stroke-width="2" marker-end="url(#arr-green)"/>
-    <line x1="739" y1="154" x2="739" y2="180" stroke="#00ff80" stroke-width="2" marker-end="url(#arr-green)"/>
-    <line x1="739" y1="258" x2="739" y2="284" stroke="#00ff80" stroke-width="2" marker-end="url(#arr-green)"/>
-  </svg>
+<div class="flow-diagram-box">
+<svg viewBox="0 0 920 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="森林采伐区空间分析解题流程图">
+  <defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/></marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#00ff80"/></marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ffa657"/></marker>
+  </defs>
+  <rect x="14" y="14" width="540" height="222" rx="12" fill="rgba(88,166,255,0.05)" stroke="#30363d" stroke-dasharray="6 4"/>
+  <text x="28" y="35" fill="#58a6ff" font-size="13" font-weight="700">分支 A：生态避让扣除（河流 1 km 禁伐带 vs 森林分布）</text>
+  <rect x="14" y="252" width="540" height="122" rx="12" fill="rgba(255,166,87,0.05)" stroke="#30363d" stroke-dasharray="6 4"/>
+  <text x="28" y="273" fill="#ffa657" font-size="13" font-weight="700">分支 B：交通可达限定（道路 5 km 运输带）</text>
+  <rect x="572" y="14" width="334" height="360" rx="12" fill="rgba(0,255,128,0.05)" stroke="rgba(0,255,128,0.35)" stroke-dasharray="6 4"/>
+  <text x="588" y="35" fill="#00ff80" font-size="13" font-weight="700">汇聚层：叠置求交 → 属性筛选 → 输出成果</text>
+  <rect x="30" y="54" width="136" height="54" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+  <text x="98" y="77" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">河流分布图</text>
+  <text x="98" y="96" text-anchor="middle" fill="#8b949e" font-size="11">原始图层 1（线）</text>
+  <rect x="206" y="54" width="156" height="54" rx="8" fill="#1c2230" stroke="#58a6ff" stroke-width="1.6"/>
+  <text x="284" y="76" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="700">生成距河流 1 km</text>
+  <text x="284" y="96" text-anchor="middle" fill="#c9d1d9" font-size="12">缓冲区（Buffer）</text>
+  <rect x="30" y="156" width="136" height="54" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
+  <text x="98" y="179" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">森林分布图</text>
+  <text x="98" y="198" text-anchor="middle" fill="#8b949e" font-size="11">原始图层 2（面）</text>
+  <rect x="396" y="102" width="142" height="72" rx="8" fill="#1c2230" stroke="#d2a8ff" stroke-width="1.8"/>
+  <text x="467" y="126" text-anchor="middle" fill="#d2a8ff" font-size="14" font-weight="700">叠置（Erase/Overlay）</text>
+  <text x="467" y="145" text-anchor="middle" fill="#c9d1d9" font-size="11.5">扣除河流 1 km 内林区</text>
+  <text x="467" y="163" text-anchor="middle" fill="#8b949e" font-size="11">得「距河 &gt;1km 林区」</text>
+  <line x1="166" y1="81" x2="200" y2="81" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <path d="M 362 81 L 380 81 L 380 124 L 390 124" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <path d="M 166 183 L 380 183 L 380 152 L 390 152" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <rect x="30" y="294" width="136" height="54" rx="8" fill="#161b22" stroke="#ffa657" stroke-width="1.6"/>
+  <text x="98" y="317" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">道路分布图</text>
+  <text x="98" y="336" text-anchor="middle" fill="#8b949e" font-size="11">原始图层 3（线）</text>
+  <rect x="236" y="294" width="220" height="54" rx="8" fill="#1c2230" stroke="#ffa657" stroke-width="1.6"/>
+  <text x="346" y="316" text-anchor="middle" fill="#ffa657" font-size="13" font-weight="700">生成距道路 5 km 缓冲区</text>
+  <text x="346" y="336" text-anchor="middle" fill="#c9d1d9" font-size="12">运输可达带（Buffer）</text>
+  <line x1="166" y1="321" x2="230" y2="321" stroke="#ffa657" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <rect x="596" y="88" width="286" height="66" rx="8" fill="#1c2230" stroke="#00ff80" stroke-width="1.8"/>
+  <text x="739" y="114" text-anchor="middle" fill="#00ff80" font-size="14" font-weight="700">叠置求交（Overlay / Intersect）</text>
+  <text x="739" y="136" text-anchor="middle" fill="#c9d1d9" font-size="11.5">分支 A 结果 ∩ 分支 B（道路 5 km 缓冲）</text>
+  <rect x="596" y="186" width="286" height="72" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+  <text x="739" y="210" text-anchor="middle" fill="#58a6ff" font-size="14" font-weight="700">属性筛选（Select）</text>
+  <text x="739" y="229" text-anchor="middle" fill="#c9d1d9" font-size="11.5">属于林地 AND 不在河流 1km 缓冲内</text>
+  <text x="739" y="246" text-anchor="middle" fill="#c9d1d9" font-size="11.5">AND 在道路 5km 缓冲区内</text>
+  <rect x="616" y="290" width="246" height="62" rx="10" fill="rgba(0,255,128,0.14)" stroke="#00ff80" stroke-width="2.2"/>
+  <text x="739" y="317" text-anchor="middle" fill="#00ff80" font-size="15" font-weight="700">输出：森林采伐图</text>
+  <text x="739" y="338" text-anchor="middle" fill="#e6edf3" font-size="12">（最终适宜采伐区多边形）</text>
+  <path d="M 538 138 L 566 138 L 566 112 L 590 112" fill="none" stroke="#00ff80" stroke-width="2" marker-end="url(#arr-green)"/>
+  <path d="M 456 321 L 566 321 L 566 134 L 590 134" fill="none" stroke="#00ff80" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="739" y1="154" x2="739" y2="180" stroke="#00ff80" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="739" y1="258" x2="739" y2="284" stroke="#00ff80" stroke-width="2" marker-end="url(#arr-green)"/>
+</svg>
   <div class="flow-caption">图 1-1 森林采伐区选址“缓冲 + 叠置 + 筛选”双分支标准解题流程图（考场按框图 + 4 步文字叙述即可稳拿满分）</div>
 </div>
 
@@ -480,18 +452,18 @@
 <details class="exam-card" id="topic-1-variant">
   <summary>🏞️ 同源变式题折叠卡片：湖泊保护区规划（双环缓冲 + 分层叠置）</summary>
   <div class="card-body">
-    <p><strong>变式题干</strong>：某湖泊生态保护区规定：湖泊周围 <code>1 km</code> 以内禁止建设污染性工业企业，湖泊周围 <code>500 m</code> 以内禁止建设永久性建筑物。请设计 GIS 空间分析流程，找出需整改/禁建的现有工业企业与永久性建筑物。</p>
-    <ul>
-      <li><strong>所需原始图层（3 个）</strong>：<code>湖泊分布图</code>（面状要素）、<code>现有污染性工业企业分布图</code>（点/面）、<code>现有永久性建筑物分布图</code>（面/点）。</li>
-      <li><strong>标准解题三步法</strong>：
-        <ol>
-          <li><strong>建立双环外缓冲区</strong>：对 <code>湖泊分布图</code> 分别生成外扩距离为 <code>500 m</code>（一级核心禁建带 $B_{500\mathrm{m}}$）与 <code>1 km</code>（二级工业禁建带 $B_{1\mathrm{km}}$）的缓冲区；</li>
-          <li><strong>叠置识别禁建工业企业</strong>：将 <code>1 km</code> 缓冲区与 <code>现有污染性工业企业分布图</code> 进行叠置（点-面/面-面求交），筛选落在 $B_{1\mathrm{km}}$ 内的污染性工业企业，输出 <strong>禁建/搬迁工业清单与分布图</strong>；</li>
-          <li><strong>叠置识别禁建永久性建筑</strong>：将 <code>500 m</code> 缓冲区与 <code>现有永久性建筑物分布图</code> 进行叠置求交，筛选落在 $B_{500\mathrm{m}}$ 内的永久性建筑物，输出 <strong>禁建建筑物分布图</strong> 与综合保护区规划图。</li>
-        </ol>
-      </li>
-      <li><strong>举一反三口诀</strong>：所有 GIS 选址/规划题均逃不出 <strong>“列出原始图层 → 建正向/负向缓冲 → 叠置求交或擦除 → 属性筛选并成图”</strong> 四段论！</li>
-    </ul>
+  <p><strong>变式题干</strong>：某湖泊生态保护区规定：湖泊周围 <code>1 km</code> 以内禁止建设污染性工业企业，湖泊周围 <code>500 m</code> 以内禁止建设永久性建筑物。请设计 GIS 空间分析流程，找出需整改/禁建的现有工业企业与永久性建筑物。</p>
+  <ul>
+  <li><strong>所需原始图层（3 个）</strong>：<code>湖泊分布图</code>（面状要素）、<code>现有污染性工业企业分布图</code>（点/面）、<code>现有永久性建筑物分布图</code>（面/点）。</li>
+  <li><strong>标准解题三步法</strong>：
+  <ol>
+  <li><strong>建立双环外缓冲区</strong>：对 <code>湖泊分布图</code> 分别生成外扩距离为 <code>500 m</code>（一级核心禁建带 $B_{500\mathrm{m}}$）与 <code>1 km</code>（二级工业禁建带 $B_{1\mathrm{km}}$）的缓冲区；</li>
+  <li><strong>叠置识别禁建工业企业</strong>：将 <code>1 km</code> 缓冲区与 <code>现有污染性工业企业分布图</code> 进行叠置（点-面/面-面求交），筛选落在 $B_{1\mathrm{km}}$ 内的污染性工业企业，输出 <strong>禁建/搬迁工业清单与分布图</strong>；</li>
+  <li><strong>叠置识别禁建永久性建筑</strong>：将 <code>500 m</code> 缓冲区与 <code>现有永久性建筑物分布图</code> 进行叠置求交，筛选落在 $B_{500\mathrm{m}}$ 内的永久性建筑物，输出 <strong>禁建建筑物分布图</strong> 与综合保护区规划图。</li>
+  </ol>
+  </li>
+  <li><strong>举一反三口诀</strong>：所有 GIS 选址/规划题均逃不出 <strong>“列出原始图层 → 建正向/负向缓冲 → 叠置求交或擦除 → 属性筛选并成图”</strong> 四段论！</li>
+  </ul>
   </div>
 </details>
 
@@ -519,49 +491,47 @@ $$\text{空间占比} = \frac{2R}{M \times N} \times 100\%, \qquad \text{空间�
 
 <div class="rle-panel" id="rle-lab">
   <div class="rle-toolbar">
-    <button type="button" class="rle-btn primary" id="rle-toggle-ans">👁️ 隐藏标准答案（自测）</button>
-    <button type="button" class="rle-btn" id="rle-mode-btn" title="切换 (属性值, 重复个数) 与 (属性值, 终止列号)">📝 当前写法：(值, 重复个数)</button>
-    <button type="button" class="rle-btn" id="rle-reset-btn">↺ 恢复课本原题</button>
-    <button type="button" class="rle-btn" id="rle-random-btn">🎲 随机练习矩阵</button>
-    <div class="rle-legend" aria-label="属性值图例">
-      <span>像元色标：</span>
-      <span class="rle-swatch rle-v0">0</span>
-      <span class="rle-swatch rle-v2">2</span>
-      <span class="rle-swatch rle-v4">4</span>
-      <span class="rle-swatch rle-v8">8</span>
-    </div>
+  <button type="button" class="rle-btn primary" id="rle-toggle-ans">👁️ 隐藏标准答案（自测）</button>
+  <button type="button" class="rle-btn" id="rle-mode-btn" title="切换 (属性值, 重复个数) 与 (属性值, 终止列号)">📝 当前写法：(值, 重复个数)</button>
+  <button type="button" class="rle-btn" id="rle-reset-btn">↺ 恢复课本原题</button>
+  <button type="button" class="rle-btn" id="rle-random-btn">🎲 随机练习矩阵</button>
+  <div class="rle-legend" aria-label="属性值图例">
+  <span>像元色标：</span>
+  <span class="rle-swatch rle-v0">0</span>
+  <span class="rle-swatch rle-v2">2</span>
+  <span class="rle-swatch rle-v4">4</span>
+  <span class="rle-swatch rle-v8">8</span>
   </div>
-
+  </div>
   <div class="rle-grid-wrap">
-    <table class="rle-table" id="rle-table">
-      <thead>
-        <tr>
-          <th>行\列</th>
-          <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th>
-          <th class="rle-out-head" id="rle-out-head">逐行游程长度编码结果 (sᵢ, lᵢ)</th>
-        </tr>
-      </thead>
-      <tbody id="rle-tbody"></tbody>
-    </table>
+  <table class="rle-table" id="rle-table">
+  <thead>
+  <tr>
+  <th>行\列</th>
+  <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th>
+  <th class="rle-out-head" id="rle-out-head">逐行游程长度编码结果 (sᵢ, lᵢ)</th>
+  </tr>
+  </thead>
+  <tbody id="rle-tbody"></tbody>
+  </table>
   </div>
-
   <div class="rle-stats">
-    <div class="rle-stat">
-      <span class="k">直接编码存储量（8×8）</span>
-      <span class="v" id="rle-stat-raw">64 个整数</span>
-    </div>
-    <div class="rle-stat">
-      <span class="k">当前游程数对 / 整数数</span>
-      <span class="v" id="rle-stat-pairs">20 对 / 40 个整数</span>
-    </div>
-    <div class="rle-stat">
-      <span class="k">压缩后占比 / 节省空间</span>
-      <span class="v" id="rle-stat-save">62.5% / 省 37.5%</span>
-    </div>
-    <div class="rle-stat">
-      <span class="k">压缩比（原始 ÷ RLE）</span>
-      <span class="v" id="rle-stat-ratio">1.60 : 1</span>
-    </div>
+  <div class="rle-stat">
+  <span class="k">直接编码存储量（8×8）</span>
+  <span class="v" id="rle-stat-raw">64 个整数</span>
+  </div>
+  <div class="rle-stat">
+  <span class="k">当前游程数对 / 整数数</span>
+  <span class="v" id="rle-stat-pairs">20 对 / 40 个整数</span>
+  </div>
+  <div class="rle-stat">
+  <span class="k">压缩后占比 / 节省空间</span>
+  <span class="v" id="rle-stat-save">62.5% / 省 37.5%</span>
+  </div>
+  <div class="rle-stat">
+  <span class="k">压缩比（原始 ÷ RLE）</span>
+  <span class="v" id="rle-stat-ratio">1.60 : 1</span>
+  </div>
   </div>
   <div class="rle-hint">提示：点击任意网格单元可循环切换属性值 <code>0 → 2 → 4 → 8</code>；隐藏答案模式下点击右侧任意一行可单独揭晓该行编码。</div>
 </div>
@@ -588,9 +558,9 @@ $$\text{空间占比} = \frac{2R}{M \times N} \times 100\%, \qquad \text{空间�
 <div class="pitfall-box">
   <strong>⚠️ 考场三大避坑提示（落笔前务必核对 3 秒）：</strong>
   <ol style="margin: 6px 0 0 18px; padding: 0;">
-    <li><strong>区分两种数对写法</strong>：看清题干要求的是 <strong>「(属性值, 重复个数)」</strong>（如第 1 行 <code>(0, 5), (4, 3)</code>，总和恒等于列数 8）还是 <strong>「(属性值, 终止列号)」</strong>（如第 1 行 <code>(0, 5), (4, 8)</code>，末项列号恒等于 8）；</li>
-    <li><strong>看清扫描方向</strong>：默认<strong>按行从左到右、从上到下</strong>编码；若题干特意要求<strong>按列扫描</strong>，切勿惯性按行作答；</li>
-    <li><strong>核对是否跨行折行</strong>：课本与常规考试均<strong>逐行独立编码</strong>（每行结束即重新计数，如第 7 行末尾 <code>8</code> 与第 8 行开头 <code>2</code> 分行记录）；除非题干明确说明“行尾与下一行首连续合并（全图一维展开）”，否则一律按逐行编码作答！</li>
+  <li><strong>区分两种数对写法</strong>：看清题干要求的是 <strong>「(属性值, 重复个数)」</strong>（如第 1 行 <code>(0, 5), (4, 3)</code>，总和恒等于列数 8）还是 <strong>「(属性值, 终止列号)」</strong>（如第 1 行 <code>(0, 5), (4, 8)</code>，末项列号恒等于 8）；</li>
+  <li><strong>看清扫描方向</strong>：默认<strong>按行从左到右、从上到下</strong>编码；若题干特意要求<strong>按列扫描</strong>，切勿惯性按行作答；</li>
+  <li><strong>核对是否跨行折行</strong>：课本与常规考试均<strong>逐行独立编码</strong>（每行结束即重新计数，如第 7 行末尾 <code>8</code> 与第 8 行开头 <code>2</code> 分行记录）；除非题干明确说明“行尾与下一行首连续合并（全图一维展开）”，否则一律按逐行编码作答！</li>
   </ol>
 </div>
 </script>
