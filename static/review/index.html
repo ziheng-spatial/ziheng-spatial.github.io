@@ -38,7 +38,9 @@
   a.item { display:flex; align-items:center; justify-content:space-between; gap:12px; text-decoration:none; color:#e6edf3; background:#0f141b;
            border:1px solid #262c36; border-radius:9px; padding:10px 14px; transition:border-color .2s, color .2s, background .2s; font-size:.92rem; }
   a.item:hover { border-color:var(--accent); color:var(--accent); background:#121923; }
-  a.item .name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  a.item[data-hot="1"] { border-color:color-mix(in srgb, var(--accent) 60%, transparent); background:linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, #0f141b), #0f141b); }
+  a.item .name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:inline-flex; align-items:center; gap:7px; }
+  a.item .hot-tag { flex:none; font-size:.68rem; font-weight:700; color:#0d1117; background:linear-gradient(90deg,#ffa657,#ff7b72); border-radius:999px; padding:1px 7px; letter-spacing:.02em; }
   a.item .chip { flex:none; font-size:.72rem; color:var(--muted); background:#161b22; border:1px solid var(--border); border-radius:999px; padding:2px 9px; font-variant-numeric:tabular-nums; }
   a.item .chip.done { color:#04140b; background:var(--green); border-color:var(--green); }
   a.item .chip.part { color:var(--accent); border-color:color-mix(in srgb, var(--accent) 50%, transparent); }
@@ -53,7 +55,7 @@
 <header class="hero">
   <div>
     <h1>// 期末复习终端 (Mobile HUD)</h1>
-    <p class="sub">4 门课程 · 28 份复习资料 · 进度仅保存在本机浏览器</p>
+    <p class="sub">4 门课程 · 29 份复习资料 · 进度仅保存在本机浏览器</p>
   </div>
   <div class="overall" id="overall">
     <div class="row"><span>总体掌握进度</span><span><b id="overall-pct">0%</b> · <span id="overall-num">0/0</span></span></div>
@@ -100,9 +102,10 @@
   </ul>
 </section>
 <section class="card" data-course="gis" style="--accent:#d2a8ff">
-  <div class="card-head"><div class="ico">🗺️</div><h2>四、地理信息系统原理<small>GIS · 期末重构版 · 8 篇</small></h2></div>
+  <div class="card-head"><div class="ico">🗺️</div><h2>四、地理信息系统原理<small>GIS · 期末重构版 · 9 篇</small></h2></div>
   <div class="prog"><div class="row"><span class="p-num">0 / 0 考点</span><b class="p-pct">0%</b></div><div class="bar"><i></i></div></div>
   <ul>
+    <li><a class="item" href="gis/00A_GIS期末高概率大题专攻（压轴双母题）.html" data-hot="1" data-total="8"><span class="name"><span class="hot-tag">🔥 重点/押题</span>00A_GIS期末高概率大题专攻（压轴双母题）</span><span class="chip">0/0</span></a></li>
     <li><a class="item" href="gis/00_GIS圈画重点18-12-10-30-30考前速成版.html" data-total="32"><span class="name">00_GIS圈画重点18-12-10-30-30考前速成版</span><span class="chip">0/0</span></a></li>
     <li><a class="item" href="gis/01_GIS名词解释补充库（18分扩展）.html" data-total="6"><span class="name">01_GIS名词解释补充库（18分扩展）</span><span class="chip">0/0</span></a></li>
     <li><a class="item" href="gis/02_GIS填空题补充库（12分扩展）.html" data-total="4"><span class="name">02_GIS填空题补充库（12分扩展）</span><span class="chip">0/0</span></a></li>

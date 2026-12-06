@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>00A_GIS期末高概率大题专攻（压轴双母题）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+  body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.75; max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+  .nav-bar { margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #21262d; }
+  .nav-bar a { color: #00ff80; text-decoration: none; font-weight: 600; font-size: 0.95em; }
+  h1, h2, h3 { color: #58a6ff; border-bottom: 1px solid #21262d; padding-bottom: 6px; margin-top: 28px; }
+  h1 { color: #00ff80; font-size: 1.7em; }
+  table { border-collapse: collapse; width: 100%; margin: 18px 0; display: block; overflow-x: auto; }
+  th, td { border: 1px solid #30363d; padding: 10px 14px; text-align: left; min-width: 110px; }
+  th { background: #161b22; color: #58a6ff; }
+  tr:nth-child(even) { background: #12171f; }
+  code { background: #161b22; color: #ff7b72; padding: 2px 6px; border-radius: 4px; }
+  blockquote { border-left: 4px solid #00b4ff; background: #161b22; margin: 16px 0; padding: 10px 16px; color: #8b949e; }
+  strong { color: #ffa657; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 6px 0; }
+
+  /* ── 重点/押题 顶部速达导航卡片 ── */
+  .exam-hero {
+    background: linear-gradient(135deg, rgba(210, 168, 255, 0.12), rgba(0, 255, 128, 0.07));
+    border: 1px solid rgba(210, 168, 255, 0.42);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 18px 0 24px;
+  }
+  .exam-hero-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .exam-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0d1117;
+    background: linear-gradient(90deg, #ffa657, #ff7b72);
+    padding: 2px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+  .exam-hero-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #e6edf3;
+  }
+  .exam-anchors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .exam-anchor {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e6edf3;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 6px 12px;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .exam-anchor:hover {
+    border-color: #d2a8ff;
+    color: #d2a8ff;
+    transform: translateY(-1px);
+  }
+  .exam-anchor.hot {
+    border-color: rgba(0, 255, 128, 0.45);
+    color: #00ff80;
+  }
+  .exam-anchor.hot:hover {
+    background: rgba(0, 255, 128, 0.08);
+  }
+
+  /* ── SVG 流程图容器 ── */
+  .flow-wrap {
+    background: #11161f;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 18px 0;
+    overflow-x: auto;
+  }
+  .flow-wrap svg {
+    display: block;
+    width: 100%;
+    min-width: 680px;
+    height: auto;
+    margin: 0 auto;
+  }
+  .flow-caption {
+    margin-top: 10px;
+    font-size: 0.84rem;
+    color: #8b949e;
+    text-align: center;
+  }
+
+  /* ── 折叠变式题卡片 ── */
+  details.exam-card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-left: 4px solid #d2a8ff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 18px 0;
+  }
+  details.exam-card summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #d2a8ff;
+    font-size: 0.98rem;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.exam-card summary::-webkit-details-marker { display: none; }
+  details.exam-card summary::after {
+    content: "点击展开 / 收起 ▾";
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #8b949e;
+    flex: none;
+  }
+  details.exam-card[open] summary::after { content: "收起解析 ▴"; }
+  details.exam-card .card-body {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #30363d;
+  }
+
+  /* ── RLE 静态标准对照表 & 交互自测工具 ── */
+  .rle-panel {
+    background: #11161f;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+  }
+  .rle-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #21262d;
+  }
+  .rle-btn {
+    background: #161b22;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .rle-btn:hover { border-color: #58a6ff; color: #58a6ff; }
+  .rle-btn.primary {
+    border-color: rgba(0, 255, 128, 0.55);
+    color: #00ff80;
+  }
+  .rle-btn.primary:hover { background: rgba(0, 255, 128, 0.1); }
+  .rle-btn.active {
+    background: rgba(88, 166, 255, 0.16);
+    border-color: #58a6ff;
+    color: #58a6ff;
+  }
+  .rle-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    font-size: 0.82rem;
+    color: #8b949e;
+  }
+  .rle-swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .rle-v0 { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
+  .rle-v2 { background: rgba(0, 255, 128, 0.16); color: #3fb950; border: 1px solid rgba(63, 185, 80, 0.55); }
+  .rle-v4 { background: rgba(88, 166, 255, 0.18); color: #58a6ff; border: 1px solid rgba(88, 166, 255, 0.55); }
+  .rle-v8 { background: rgba(255, 166, 87, 0.18); color: #ffa657; border: 1px solid rgba(255, 166, 87, 0.55); }
+
+  .rle-grid-wrap {
+    overflow-x: auto;
+  }
+  table.rle-table {
+    display: table;
+    width: 100%;
+    min-width: 640px;
+    border-collapse: separate;
+    border-spacing: 4px;
+    margin: 0;
+  }
+  table.rle-table th,
+  table.rle-table td {
+    min-width: auto;
+    border: none;
+    padding: 0;
+    background: transparent !important;
+    text-align: center;
+    vertical-align: middle;
+  }
+  table.rle-table th {
+    font-size: 0.78rem;
+    color: #8b949e;
+    font-weight: 600;
+    padding: 4px 2px;
+  }
+  table.rle-table th.rle-out-head {
+    text-align: left;
+    padding-left: 12px;
+    color: #58a6ff;
+  }
+  .rle-row-idx {
+    font-size: 0.8rem;
+    color: #8b949e;
+    font-weight: 600;
+    white-space: nowrap;
+    padding-right: 6px !important;
+  }
+  .rle-cell {
+    width: 40px;
+    height: 36px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s, filter 0.15s;
+  }
+  .rle-cell:hover { transform: scale(1.06); filter: brightness(1.18); }
+  .rle-cell:focus-visible { outline: 2px solid #d2a8ff; outline-offset: 2px; }
+  .rle-out {
+    text-align: left !important;
+    padding-left: 12px !important;
+    white-space: nowrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88rem;
+  }
+  .rle-pair {
+    display: inline-block;
+    padding: 2px 7px;
+    margin: 2px 4px 2px 0;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+  .rle-out.masked .rle-pair {
+    filter: blur(6px);
+    opacity: 0.55;
+    user-select: none;
+    cursor: pointer;
+  }
+  .rle-out.masked.revealed .rle-pair {
+    filter: none;
+    opacity: 1;
+  }
+  .rle-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .rle-stat {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .rle-stat .k {
+    display: block;
+    font-size: 0.76rem;
+    color: #8b949e;
+  }
+  .rle-stat .v {
+    display: block;
+    margin-top: 2px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #00ff80;
+    font-variant-numeric: tabular-nums;
+  }
+  .rle-stat .v.warn { color: #ff7b72; }
+  .rle-hint {
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: #8b949e;
+  }
+  .pitfall-box {
+    background: rgba(255, 123, 114, 0.08);
+    border: 1px solid rgba(255, 123, 114, 0.35);
+    border-left: 4px solid #ff7b72;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 16px 0;
+  }
+  .pitfall-box strong { color: #ff7b72; }
+  .jump-anchor {
+    display: block;
+    height: 0;
+    scroll-margin-top: calc(var(--rui-tb-h, 56px) + 14px);
+  }
+
+  @media (max-width: 640px) {
+    .rle-legend { margin-left: 0; }
+    .rle-cell { width: 34px; height: 32px; font-size: 0.85rem; }
+  }
+</style>
+<link rel="stylesheet" href="../assets/review-ui.css">
+<script defer src="../assets/review-ui.js"></script>
+</head>
+<body>
+<div class="nav-bar"><a href="../index.html">← 返回复习总目录</a></div>
+<div id="content"></div>
+<script type="text/plain" id="md-raw"># 00A GIS 期末高概率大题专攻（压轴双母题）
+
+> **押题定位**：聚焦《地理信息系统原理》期末卷面最易命制 **15 分综合应用大题 / 压轴计算题** 的两大核心母题——**① 空间分析综合应用（缓冲区 + 叠置分析）**与 **② 栅格数据游程长度编码（RLE）**。全篇按 **“原题拆解 → 图解流程 → 双视角算子/公式 → 避坑与变式 → 交互自测”** 编排，支持开启顶部 **「背诵自测模式」** 与逐节勾选 **「✓ 已掌握」**。
+
+<div class="exam-hero" id="quick-jump">
+  <div class="exam-hero-head">
+    <span class="exam-badge">🔥 重点 / 押题</span>
+    <span class="exam-hero-title">期末压轴双母题 · 一键锚点速达</span>
+  </div>
+  <div class="exam-anchors">
+    <a class="exam-anchor hot" href="#topic-1">🌲 考点一：空间分析综合应用（伐木区选址）</a>
+    <a class="exam-anchor" href="#topic-1-flow">🔀 可视化解题流程图</a>
+    <a class="exam-anchor" href="#topic-1-ext">🧩 矢量算子 &amp; 栅格布尔逻辑</a>
+    <a class="exam-anchor" href="#topic-1-variant">🏞️ 同源变式：湖泊保护区规划</a>
+    <a class="exam-anchor hot" href="#topic-2">🧮 考点二：栅格游程长度编码（RLE）</a>
+    <a class="exam-anchor" href="#rle-lab">🎮 8×8 栅格 RLE 交互自测台</a>
+  </div>
+</div>
+
+---
+
+<span class="jump-anchor" id="topic-1"></span>
+
+## 考点一：空间分析综合应用题（缓冲区分析 + 叠置分析）
+
+### 1.1 原题还原与约束拆解
+
+> **原题题干**：已知一伐木公司，欲在某林区采伐；为防止水土流失，规定不得在河流周围 `1 km` 内采伐林木；另外，为便于运输，决定将采伐区定在道路周围 `5 km` 之内。请找出符合上述条件的采伐区，画出森林采伐图。
+
+* **所需原始图层（共 3 个）**：`河流分布图`（线状要素）、`森林分布图`（面状要素）、`道路分布图`（线状要素）。
+* **空间约束条件拆解（3 条核心约束）**：
+  1. **地类约束（基础范围）**：必须位于 `森林分布图` 覆盖的林地范围内；
+  2. **生态避让约束（负向排除）**：不得位于 `河流分布图` 周围 `1 km` 缓冲区之内（水土保持禁伐带）；
+  3. **交通可达约束（正向限定）**：必须位于 `道路分布图` 周围 `5 km` 缓冲区之内（运输便利带）。
+* **前提条件（考场必写一句防扣分）**：上述 3 个原始专题图层必须处于**同一空间参考（相同地图投影与坐标系）**、**同一地理区域**且比例尺/精度匹配，方可开展缓冲区建立与图层叠置。
+
+<span class="jump-anchor" id="topic-1-flow"></span>
+
+### 1.2 可视化解题流程图（考场手绘标准范式）
+
+<div class="flow-wrap">
+  <svg viewBox="0 0 920 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="森林采伐区空间分析解题流程图">
+    <defs>
+      <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+      </marker>
+      <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00ff80"/>
+      </marker>
+      <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffa657"/>
+      </marker>
+    </defs>
+
+    <!-- 背景分区框 -->
+    <rect x="14" y="14" width="540" height="222" rx="12" fill="rgba(88,166,255,0.05)" stroke="#30363d" stroke-dasharray="6 4"/>
+    <text x="28" y="35" fill="#58a6ff" font-size="13" font-weight="700">分支 A：生态避让扣除（河流 1 km 禁伐带 vs 森林分布）</text>
+
+    <rect x="14" y="252" width="540" height="122" rx="12" fill="rgba(255,166,87,0.05)" stroke="#30363d" stroke-dasharray="6 4"/>
+    <text x="28" y="273" fill="#ffa657" font-size="13" font-weight="700">分支 B：交通可达限定（道路 5 km 运输带）</text>
+
+    <rect x="572" y="14" width="334" height="360" rx="12" fill="rgba(0,255,128,0.05)" stroke="rgba(0,255,128,0.35)" stroke-dasharray="6 4"/>
+    <text x="588" y="35" fill="#00ff80" font-size="13" font-weight="700">汇聚层：叠置求交 → 属性筛选 → 输出成果</text>
+
+    <!-- 分支 A 节点 -->
+    <rect x="30" y="54" width="136" height="54" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+    <text x="98" y="77" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">河流分布图</text>
+    <text x="98" y="96" text-anchor="middle" fill="#8b949e" font-size="11">原始图层 1（线）</text>
+
+    <rect x="206" y="54" width="156" height="54" rx="8" fill="#1c2230" stroke="#58a6ff" stroke-width="1.6"/>
+    <text x="284" y="76" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="700">生成距河流 1 km</text>
+    <text x="284" y="96" text-anchor="middle" fill="#c9d1d9" font-size="12">缓冲区（Buffer）</text>
+
+    <rect x="30" y="156" width="136" height="54" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
+    <text x="98" y="179" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">森林分布图</text>
+    <text x="98" y="198" text-anchor="middle" fill="#8b949e" font-size="11">原始图层 2（面）</text>
+
+    <rect x="396" y="102" width="142" height="72" rx="8" fill="#1c2230" stroke="#d2a8ff" stroke-width="1.8"/>
+    <text x="467" y="126" text-anchor="middle" fill="#d2a8ff" font-size="14" font-weight="700">叠置（Erase/Overlay）</text>
+    <text x="467" y="145" text-anchor="middle" fill="#c9d1d9" font-size="11.5">扣除河流 1 km 内林区</text>
+    <text x="467" y="163" text-anchor="middle" fill="#8b949e" font-size="11">得「距河 &gt;1km 林区」</text>
+
+    <!-- 分支 A 连线 -->
+    <line x1="166" y1="81" x2="200" y2="81" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <path d="M 362 81 L 380 81 L 380 124 L 390 124" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <path d="M 166 183 L 380 183 L 380 152 L 390 152" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+    <!-- 分支 B 节点 -->
+    <rect x="30" y="294" width="136" height="54" rx="8" fill="#161b22" stroke="#ffa657" stroke-width="1.6"/>
+    <text x="98" y="317" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">道路分布图</text>
+    <text x="98" y="336" text-anchor="middle" fill="#8b949e" font-size="11">原始图层 3（线）</text>
+
+    <rect x="236" y="294" width="220" height="54" rx="8" fill="#1c2230" stroke="#ffa657" stroke-width="1.6"/>
+    <text x="346" y="316" text-anchor="middle" fill="#ffa657" font-size="13" font-weight="700">生成距道路 5 km 缓冲区</text>
+    <text x="346" y="336" text-anchor="middle" fill="#c9d1d9" font-size="12">运输可达带（Buffer）</text>
+
+    <!-- 分支 B 连线 -->
+    <line x1="166" y1="321" x2="230" y2="321" stroke="#ffa657" stroke-width="2" marker-end="url(#arr-orange)"/>
+
+    <!-- 汇聚层节点 -->
+    <rect x="596" y="88" width="286" height="66" rx="8" fill="#1c2230" stroke="#00ff80" stroke-width="1.8"/>
+    <text x="739" y="114" text-anchor="middle" fill="#00ff80" font-size="14" font-weight="700">叠置求交（Overlay / Intersect）</text>
+    <text x="739" y="136" text-anchor="middle" fill="#c9d1d9" font-size="11.5">分支 A 结果 ∩ 分支 B（道路 5 km 缓冲）</text>
+
+    <rect x="596" y="186" width="286" height="72" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+    <text x="739" y="210" text-anchor="middle" fill="#58a6ff" font-size="14" font-weight="700">属性筛选（Select）</text>
+    <text x="739" y="229" text-anchor="middle" fill="#c9d1d9" font-size="11.5">属于林地 AND 不在河流 1km 缓冲内</text>
+    <text x="739" y="246" text-anchor="middle" fill="#c9d1d9" font-size="11.5">AND 在道路 5km 缓冲区内</text>
+
+    <rect x="616" y="290" width="246" height="62" rx="10" fill="rgba(0,255,128,0.14)" stroke="#00ff80" stroke-width="2.2"/>
+    <text x="739" y="317" text-anchor="middle" fill="#00ff80" font-size="15" font-weight="700">输出：森林采伐图</text>
+    <text x="739" y="338" text-anchor="middle" fill="#e6edf3" font-size="12">（最终适宜采伐区多边形）</text>
+
+    <!-- 汇聚连线 -->
+    <path d="M 538 138 L 566 138 L 566 112 L 590 112" fill="none" stroke="#00ff80" stroke-width="2" marker-end="url(#arr-green)"/>
+    <path d="M 456 321 L 566 321 L 566 134 L 590 134" fill="none" stroke="#00ff80" stroke-width="2" marker-end="url(#arr-green)"/>
+    <line x1="739" y1="154" x2="739" y2="180" stroke="#00ff80" stroke-width="2" marker-end="url(#arr-green)"/>
+    <line x1="739" y1="258" x2="739" y2="284" stroke="#00ff80" stroke-width="2" marker-end="url(#arr-green)"/>
+  </svg>
+  <div class="flow-caption">图 1-1 森林采伐区选址“缓冲 + 叠置 + 筛选”双分支标准解题流程图（考场按框图 + 4 步文字叙述即可稳拿满分）</div>
+</div>
+
+* **考场文字作答标准 4 步（直接照背）**：
+  1. **建河流缓冲并扣除禁伐区（分支 A）**：对 `河流分布图` 建立距离为 `1 km` 的双侧缓冲区（$B_{\text{河},1\mathrm{km}}$），与 `森林分布图`（$F$）进行叠置（擦除/扣除，或叠置标记后去除），得到距河流 `1 km` 以外的可采伐林区；
+  2. **建道路缓冲划定运输带（分支 B）**：对 `道路分布图` 建立距离为 `5 km` 的双侧缓冲区（$B_{\text{路},5\mathrm{km}}$），作为便于木材运输的可达范围；
+  3. **多图层叠置求交与条件筛选**：将分支 A 与分支 B 结果进行多边形叠置（求交），按属性筛选保留同时满足 **“属于林地 AND 不在河流 1 km 缓冲区内 AND 在道路 5 km 缓冲区内”** 的多边形；
+  4. **整饰制图输出**：对最终采伐区多边形合并清理碎斑，配置图名、图例、比例尺、指北针与图廓，输出 **《森林采伐图》**。
+
+<span class="jump-anchor" id="topic-1-ext"></span>
+
+### 1.3 考场防丢分拓展（双视角算子 + 多边形叠加三步骤）
+
+| 分析视角 | 核心算子 / 逻辑表达式 | 考场提分点说明 |
+| :--- | :--- | :--- |
+| **矢量分析视角** | `Buffer`（建缓冲）→ `Erase / Overlay`（擦除/叠置）→ `Intersect`（求交）→ `Select`（属性筛选） | 集合公式：$R_{\text{采伐}} = (F \setminus B_{\text{河},1\mathrm{km}}) \cap B_{\text{路},5\mathrm{km}}$（亦可先求交 $F \cap B_{\text{路},5\mathrm{km}}$ 再擦除 $B_{\text{河},1\mathrm{km}}$，二者等价！） |
+| **栅格布尔逻辑视角** | `森林 AND (NOT 河流1km缓冲) AND 道路5km缓冲` | 将各图层重分类为二值栅格（满足为 `1`，不满足为 `0`），逐像元执行布尔运算或代数连乘：$R = M_{\text{森}} \times (1 - M_{\text{河}1\mathrm{km}}) \times M_{\text{路}5\mathrm{km}}$，像元值为 `1` 即最终采伐区 |
+| **多边形叠加三步骤** | **① 几何求交**（计算两图层弧段交点并打断） → **② 拓扑重构**（重新建立新多边形-弧段-结点拓扑关系） → **③ 属性传递**（合并原两图层属性字段生成新属性表） | 论述/简答高频联动考点：说明为什么叠置分析“既产生新空间图形，又综合多图层属性” |
+
+<details class="exam-card" id="topic-1-variant">
+  <summary>🏞️ 同源变式题折叠卡片：湖泊保护区规划（双环缓冲 + 分层叠置）</summary>
+  <div class="card-body">
+    <p><strong>变式题干</strong>：某湖泊生态保护区规定：湖泊周围 <code>1 km</code> 以内禁止建设污染性工业企业，湖泊周围 <code>500 m</code> 以内禁止建设永久性建筑物。请设计 GIS 空间分析流程，找出需整改/禁建的现有工业企业与永久性建筑物。</p>
+    <ul>
+      <li><strong>所需原始图层（3 个）</strong>：<code>湖泊分布图</code>（面状要素）、<code>现有污染性工业企业分布图</code>（点/面）、<code>现有永久性建筑物分布图</code>（面/点）。</li>
+      <li><strong>标准解题三步法</strong>：
+        <ol>
+          <li><strong>建立双环外缓冲区</strong>：对 <code>湖泊分布图</code> 分别生成外扩距离为 <code>500 m</code>（一级核心禁建带 $B_{500\mathrm{m}}$）与 <code>1 km</code>（二级工业禁建带 $B_{1\mathrm{km}}$）的缓冲区；</li>
+          <li><strong>叠置识别禁建工业企业</strong>：将 <code>1 km</code> 缓冲区与 <code>现有污染性工业企业分布图</code> 进行叠置（点-面/面-面求交），筛选落在 $B_{1\mathrm{km}}$ 内的污染性工业企业，输出 <strong>禁建/搬迁工业清单与分布图</strong>；</li>
+          <li><strong>叠置识别禁建永久性建筑</strong>：将 <code>500 m</code> 缓冲区与 <code>现有永久性建筑物分布图</code> 进行叠置求交，筛选落在 $B_{500\mathrm{m}}$ 内的永久性建筑物，输出 <strong>禁建建筑物分布图</strong> 与综合保护区规划图。</li>
+        </ol>
+      </li>
+      <li><strong>举一反三口诀</strong>：所有 GIS 选址/规划题均逃不出 <strong>“列出原始图层 → 建正向/负向缓冲 → 叠置求交或擦除 → 属性筛选并成图”</strong> 四段论！</li>
+    </ul>
+  </div>
+</details>
+
+---
+
+<span class="jump-anchor" id="topic-2"></span>
+
+## 考点二：栅格数据游程长度编码（Run-Length Encoding, RLE）
+
+### 2.1 基本思想与编码规范
+
+* **基本思想**：栅格数据在行（或列）方向上常存在大量连续相同的属性值，直接逐像元存储会产生显著冗余。**游程长度编码（RLE）**是一种无损压缩方法——沿行（或列）扫描，仅在属性值发生变化时依次记录数据对 $(s_i, l_i)$。
+* **符号规范**：
+  * $s_i$：当前连续区段的**属性值**（特征代码）；
+  * $l_i$：该属性值的**行程（游程长度）**，即相同属性值连续重复出现的像元个数。
+* **压缩效率公式**（设原始栅格为 $M \times N$，编码后共 $R$ 个数对）：
+
+$$\text{直接编码存储量} = M \times N, \qquad \text{RLE 存储量} = 2R$$
+
+$$\text{空间占比} = \frac{2R}{M \times N} \times 100\%, \qquad \text{空间节省率} = \left(1 - \frac{2R}{M \times N}\right) \times 100\%, \qquad \text{压缩比 } K = \frac{M \times N}{2R}$$
+
+### 2.2 课本经典 8×8 栅格矩阵可视化对照 & 交互自测台
+
+> **使用指南**：下方默认加载课本经典 $8 \times 8$ 原题矩阵。你可以点击 **「隐藏标准答案」** 先在草稿纸上手算，再点击单行或按钮核对；也可以**直接点击任意格网像元**在 `0 / 2 / 4 / 8` 间切换，或切换 `(属性值, 终止列号)` 写法，实时观察游程数与压缩比变化！
+
+<div class="rle-panel" id="rle-lab">
+  <div class="rle-toolbar">
+    <button type="button" class="rle-btn primary" id="rle-toggle-ans">👁️ 隐藏标准答案（自测）</button>
+    <button type="button" class="rle-btn" id="rle-mode-btn" title="切换 (属性值, 重复个数) 与 (属性值, 终止列号)">📝 当前写法：(值, 重复个数)</button>
+    <button type="button" class="rle-btn" id="rle-reset-btn">↺ 恢复课本原题</button>
+    <button type="button" class="rle-btn" id="rle-random-btn">🎲 随机练习矩阵</button>
+    <div class="rle-legend" aria-label="属性值图例">
+      <span>像元色标：</span>
+      <span class="rle-swatch rle-v0">0</span>
+      <span class="rle-swatch rle-v2">2</span>
+      <span class="rle-swatch rle-v4">4</span>
+      <span class="rle-swatch rle-v8">8</span>
+    </div>
+  </div>
+
+  <div class="rle-grid-wrap">
+    <table class="rle-table" id="rle-table">
+      <thead>
+        <tr>
+          <th>行\列</th>
+          <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th>
+          <th class="rle-out-head" id="rle-out-head">逐行游程长度编码结果 (sᵢ, lᵢ)</th>
+        </tr>
+      </thead>
+      <tbody id="rle-tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="rle-stats">
+    <div class="rle-stat">
+      <span class="k">直接编码存储量（8×8）</span>
+      <span class="v" id="rle-stat-raw">64 个整数</span>
+    </div>
+    <div class="rle-stat">
+      <span class="k">当前游程数对 / 整数数</span>
+      <span class="v" id="rle-stat-pairs">20 对 / 40 个整数</span>
+    </div>
+    <div class="rle-stat">
+      <span class="k">压缩后占比 / 节省空间</span>
+      <span class="v" id="rle-stat-save">62.5% / 省 37.5%</span>
+    </div>
+    <div class="rle-stat">
+      <span class="k">压缩比（原始 ÷ RLE）</span>
+      <span class="v" id="rle-stat-ratio">1.60 : 1</span>
+    </div>
+  </div>
+  <div class="rle-hint">提示：点击任意网格单元可循环切换属性值 <code>0 → 2 → 4 → 8</code>；隐藏答案模式下点击右侧任意一行可单独揭晓该行编码。</div>
+</div>
+
+### 2.3 压缩效率计算与必背结论（课本原题标准答案）
+
+* **逐行标准编码核对（共 20 个数对）**：
+  * **第 1 行**（`0, 0, 0, 0, 0, 4, 4, 4`）：`(0, 5), (4, 3)`（2 对）
+  * **第 2 行**（`0, 0, 0, 4, 4, 4, 4, 4`）：`(0, 3), (4, 5)`（2 对）
+  * **第 3 行**（`0, 0, 4, 4, 4, 4, 8, 8`）：`(0, 2), (4, 4), (8, 2)`（3 对）
+  * **第 4 行**（`0, 0, 4, 4, 4, 8, 8, 8`）：`(0, 2), (4, 3), (8, 3)`（3 对）
+  * **第 5 行**（`2, 2, 4, 4, 8, 8, 8, 8`）：`(2, 2), (4, 2), (8, 4)`（3 对）
+  * **第 6 行**（`2, 2, 2, 4, 8, 8, 8, 8`）：`(2, 3), (4, 1), (8, 4)`（3 对）
+  * **第 7 行**（`2, 2, 2, 2, 8, 8, 8, 8`）：`(2, 4), (8, 4)`（2 对）
+  * **第 8 行**（`2, 2, 2, 2, 8, 8, 8, 8`）：`(2, 4), (8, 4)`（2 对）
+* **压缩效率定量计算（必背数字）**：
+  * **直接编码**：需存储 $8 \times 8 = \mathbf{64}$ 个整数；
+  * **游程长度编码**：共 $2+2+3+3+3+3+2+2 = \mathbf{20}$ 个数对，仅需存储 $20 \times 2 = \mathbf{40}$ 个整数；
+  * **空间压缩结果**：存储空间压缩至 $40/64 = \mathbf{62.5\%}$，节省存储空间 $24/64 = \mathbf{37.5\%}$，压缩比 $K = 64/40 = \mathbf{1.6}$。
+* **核心规律与适用场景（简答/判断高频原句）**：
+  * **压缩比与图形复杂程度成反比**：属性值变化越频繁，游程数越多，压缩比越低（极端棋盘格状态下每个像元成 1 对，反膨胀为原来的 2 倍）；图斑越简单均质，压缩率越高；
+  * **最适宜数据类型**：最适宜编码**类型面积较大的专题要素**（如土地利用类型图、土壤图、植被图）与**遥感图像分类结果**，而不适宜高程频繁起伏的连续 DEM 数据。
+
+<div class="pitfall-box">
+  <strong>⚠️ 考场三大避坑提示（落笔前务必核对 3 秒）：</strong>
+  <ol style="margin: 6px 0 0 18px; padding: 0;">
+    <li><strong>区分两种数对写法</strong>：看清题干要求的是 <strong>「(属性值, 重复个数)」</strong>（如第 1 行 <code>(0, 5), (4, 3)</code>，总和恒等于列数 8）还是 <strong>「(属性值, 终止列号)」</strong>（如第 1 行 <code>(0, 5), (4, 8)</code>，末项列号恒等于 8）；</li>
+    <li><strong>看清扫描方向</strong>：默认<strong>按行从左到右、从上到下</strong>编码；若题干特意要求<strong>按列扫描</strong>，切勿惯性按行作答；</li>
+    <li><strong>核对是否跨行折行</strong>：课本与常规考试均<strong>逐行独立编码</strong>（每行结束即重新计数，如第 7 行末尾 <code>8</code> 与第 8 行开头 <code>2</code> 分行记录）；除非题干明确说明“行尾与下一行首连续合并（全图一维展开）”，否则一律按逐行编码作答！</li>
+  </ol>
+</div>
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const raw = document.getElementById("md-raw").textContent;
+    const codeMasks = [];
+    const mathBlocks = [];
+    const mathInlines = [];
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    let safe = raw.replace(/```[\s\S]*?```|`[^`\n]+`/g, function(m) {
+      const id = "KATEXCODEMASK" + codeMasks.length + "END";
+      codeMasks.push(m);
+      return id;
+    });
+
+    safe = safe.replace(/\$\$([\s\S]*?)\$\$/g, function(m) {
+      const id = "KATEXMATHBLOCK" + mathBlocks.length + "END";
+      mathBlocks.push(m);
+      return id;
+    });
+    safe = safe.replace(/\$([^\$\n]+?)\$/g, function(m) {
+      const id = "KATEXMATHINLINE" + mathInlines.length + "END";
+      mathInlines.push(m);
+      return id;
+    });
+
+    safe = safe.replace(/KATEXCODEMASK(\d+)END/g, function(_, i) {
+      return codeMasks[Number(i)];
+    });
+
+    let html = marked.parse(safe);
+
+    html = html.replace(/KATEXMATHBLOCK(\d+)END/g, function(_, i) {
+      return escapeHtml(mathBlocks[Number(i)]);
+    });
+    html = html.replace(/KATEXMATHINLINE(\d+)END/g, function(_, i) {
+      return escapeHtml(mathInlines[Number(i)]);
+    });
+
+    const container = document.getElementById("content");
+    container.innerHTML = html;
+    renderMathInElement(container, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+
+    // ── 初始化 8×8 栅格游程长度编码交互自测工具 ──
+    const PRESET = [
+      [0, 0, 0, 0, 0, 4, 4, 4],
+      [0, 0, 0, 4, 4, 4, 4, 4],
+      [0, 0, 4, 4, 4, 4, 8, 8],
+      [0, 0, 4, 4, 4, 8, 8, 8],
+      [2, 2, 4, 4, 8, 8, 8, 8],
+      [2, 2, 2, 4, 8, 8, 8, 8],
+      [2, 2, 2, 2, 8, 8, 8, 8],
+      [2, 2, 2, 2, 8, 8, 8, 8]
+    ];
+    const VALS = [0, 2, 4, 8];
+    const VAL_CLS = { 0: "rle-v0", 2: "rle-v2", 4: "rle-v4", 8: "rle-v8" };
+    let grid = PRESET.map(function(row) { return row.slice(); });
+    let hideAns = false;
+    let endColMode = false;
+
+    const tbody = document.getElementById("rle-tbody");
+    const btnToggle = document.getElementById("rle-toggle-ans");
+    const btnMode = document.getElementById("rle-mode-btn");
+    const btnReset = document.getElementById("rle-reset-btn");
+    const btnRandom = document.getElementById("rle-random-btn");
+    const outHead = document.getElementById("rle-out-head");
+    const statPairs = document.getElementById("rle-stat-pairs");
+    const statSave = document.getElementById("rle-stat-save");
+    const statRatio = document.getElementById("rle-stat-ratio");
+
+    function encodeRow(row) {
+      const pairs = [];
+      let cur = row[0], len = 1;
+      for (let c = 1; c < row.length; c++) {
+        if (row[c] === cur) {
+          len++;
+        } else {
+          pairs.push({ val: cur, len: len, endCol: c });
+          cur = row[c];
+          len = 1;
+        }
+      }
+      pairs.push({ val: cur, len: len, endCol: row.length });
+      return pairs;
+    }
+
+    function renderRLE() {
+      if (!tbody) return;
+      tbody.innerHTML = "";
+      let totalPairs = 0;
+
+      for (let r = 0; r < 8; r++) {
+        const tr = document.createElement("tr");
+
+        const tdIdx = document.createElement("td");
+        tdIdx.className = "rle-row-idx";
+        tdIdx.textContent = "第 " + (r + 1) + " 行";
+        tr.appendChild(tdIdx);
+
+        for (let c = 0; c < 8; c++) {
+          const td = document.createElement("td");
+          const v = grid[r][c];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rle-cell " + VAL_CLS[v];
+          btn.textContent = String(v);
+          btn.title = "第 " + (r + 1) + " 行第 " + (c + 1) + " 列：点击切换属性值";
+          btn.addEventListener("click", (function(rr, cc) {
+            return function() {
+              const idx = VALS.indexOf(grid[rr][cc]);
+              grid[rr][cc] = VALS[(idx + 1) % VALS.length];
+              renderRLE();
+            };
+          })(r, c));
+          td.appendChild(btn);
+          tr.appendChild(td);
+        }
+
+        const pairs = encodeRow(grid[r]);
+        totalPairs += pairs.length;
+
+        const tdOut = document.createElement("td");
+        tdOut.className = "rle-out" + (hideAns ? " masked" : "");
+        if (hideAns) {
+          tdOut.title = "点击揭晓 / 重新隐藏本行编码";
+          tdOut.addEventListener("click", function() {
+            tdOut.classList.toggle("revealed");
+          });
+        }
+        pairs.forEach(function(p) {
+          const sp = document.createElement("span");
+          sp.className = "rle-pair " + VAL_CLS[p.val];
+          sp.textContent = "(" + p.val + ", " + (endColMode ? p.endCol : p.len) + ")";
+          tdOut.appendChild(sp);
+        });
+        tr.appendChild(tdOut);
+        tbody.appendChild(tr);
+      }
+
+      const totalInts = totalPairs * 2;
+      const pctUsed = (totalInts / 64) * 100;
+      const pctSaved = 100 - pctUsed;
+      const ratio = 64 / totalInts;
+
+      statPairs.textContent = totalPairs + " 对 / " + totalInts + " 个整数";
+      if (pctSaved >= 0) {
+        statSave.textContent = pctUsed.toFixed(1) + "% / 省 " + pctSaved.toFixed(1) + "%";
+        statSave.className = "v";
+      } else {
+        statSave.textContent = pctUsed.toFixed(1) + "% / 膨胀 " + Math.abs(pctSaved).toFixed(1) + "%";
+        statSave.className = "v warn";
+      }
+      statRatio.textContent = ratio.toFixed(2) + " : 1";
+      statRatio.className = ratio < 1 ? "v warn" : "v";
+    }
+
+    if (btnToggle) {
+      btnToggle.addEventListener("click", function() {
+        hideAns = !hideAns;
+        btnToggle.textContent = hideAns ? "🔓 显示全部标准答案" : "👁️ 隐藏标准答案（自测）";
+        btnToggle.classList.toggle("active", hideAns);
+        renderRLE();
+      });
+    }
+    if (btnMode) {
+      btnMode.addEventListener("click", function() {
+        endColMode = !endColMode;
+        btnMode.textContent = endColMode ? "📝 当前写法：(值, 终止列号)" : "📝 当前写法：(值, 重复个数)";
+        btnMode.classList.toggle("active", endColMode);
+        if (outHead) {
+          outHead.textContent = endColMode
+            ? "逐行游程长度编码结果 (sᵢ, 终止列号)"
+            : "逐行游程长度编码结果 (sᵢ, lᵢ)";
+        }
+        renderRLE();
+      });
+    }
+    if (btnReset) {
+      btnReset.addEventListener("click", function() {
+        grid = PRESET.map(function(row) { return row.slice(); });
+        renderRLE();
+      });
+    }
+    if (btnRandom) {
+      btnRandom.addEventListener("click", function() {
+        // 生成贴近专题图斑的块状随机 8×8 矩阵
+        grid = [];
+        for (let r = 0; r < 8; r++) {
+          const row = [];
+          let cur = VALS[Math.floor(Math.random() * VALS.length)];
+          for (let c = 0; c < 8; c++) {
+            if (c > 0 && Math.random() < 0.3) {
+              cur = VALS[Math.floor(Math.random() * VALS.length)];
+            }
+            row.push(cur);
+          }
+          grid.push(row);
+        }
+        renderRLE();
+      });
+    }
+
+    renderRLE();
+  });
+</script>
+</body>
+</html>

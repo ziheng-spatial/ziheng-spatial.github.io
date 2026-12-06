@@ -81,7 +81,9 @@ TEMPLATE = r"""<!DOCTYPE html>
   a.item { display:flex; align-items:center; justify-content:space-between; gap:12px; text-decoration:none; color:#e6edf3; background:#0f141b;
            border:1px solid #262c36; border-radius:9px; padding:10px 14px; transition:border-color .2s, color .2s, background .2s; font-size:.92rem; }
   a.item:hover { border-color:var(--accent); color:var(--accent); background:#121923; }
-  a.item .name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  a.item[data-hot="1"] { border-color:color-mix(in srgb, var(--accent) 60%, transparent); background:linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, #0f141b), #0f141b); }
+  a.item .name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:inline-flex; align-items:center; gap:7px; }
+  a.item .hot-tag { flex:none; font-size:.68rem; font-weight:700; color:#0d1117; background:linear-gradient(90deg,#ffa657,#ff7b72); border-radius:999px; padding:1px 7px; letter-spacing:.02em; }
   a.item .chip { flex:none; font-size:.72rem; color:var(--muted); background:#161b22; border:1px solid var(--border); border-radius:999px; padding:2px 9px; font-variant-numeric:tabular-nums; }
   a.item .chip.done { color:#04140b; background:var(--green); border-color:var(--green); }
   a.item .chip.part { color:var(--accent); border-color:color-mix(in srgb, var(--accent) 50%, transparent); }
@@ -181,15 +183,21 @@ __CARDS__
 def build() -> str:
     cards, total_pages = [], 0
     for folder, num, title, subtitle, icon, accent in COURSES:
-        pages = sorted((ROOT / folder).glob("*.html"))
+        pages = sorted(
+            (ROOT / folder).glob("*.html"),
+            key=lambda p: (0 if ("高概率大题" in p.stem or "压轴" in p.stem) else 1, p.name),
+        )
         total_pages += len(pages)
         items = []
         for p in pages:
             name = p.stem
             href = f"{folder}/{p.name}"
+            is_hot = "高概率大题" in name or "压轴" in name
+            hot_attr = ' data-hot="1"' if is_hot else ""
+            badge = '<span class="hot-tag">🔥 重点/押题</span>' if is_hot else ""
             items.append(
-                f'<li><a class="item" href="{html.escape(href, quote=True)}" '
-                f'data-total="{count_headings(p)}"><span class="name">{html.escape(name)}</span>'
+                f'<li><a class="item" href="{html.escape(href, quote=True)}"{hot_attr} '
+                f'data-total="{count_headings(p)}"><span class="name">{badge}{html.escape(name)}</span>'
                 f'<span class="chip">0/0</span></a></li>'
             )
         cards.append(
