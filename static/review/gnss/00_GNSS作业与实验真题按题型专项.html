@@ -19,6 +19,7 @@
   th { background: #161b22; color: #58a6ff; }
   tr:nth-child(even) { background: #12171f; }
   code { background: #161b22; color: #ff7b72; padding: 2px 6px; border-radius: 4px; }
+  .kw-math { background: #161b22; color: #ff7b72; padding: 2px 6px; border-radius: 4px; display: inline-block; }
   blockquote { border-left: 4px solid #00ff80; background: #161b22; margin: 16px 0; padding: 10px 16px; color: #8b949e; }
   strong { color: #ffa657; }
   .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 6px 0; }
@@ -86,7 +87,7 @@
 
 ### 1.3 协调世界时（UTC）与闰秒 [第2章作业]
 
-* **得分关键词**：`秒长严格等于 TAI 秒长`、`闰秒（跳秒）机制`、`$|\mathrm{UT1}-\mathrm{UTC}| < 0.9\ \mathrm{s}$`、`秒长均匀但时刻阶跃不连续`、`北京时间 = UTC + 8h`
+* **得分关键词**：`秒长严格等于 TAI 秒长`、`闰秒（跳秒）机制`、<span class="kw-math">$|\mathrm{UT1}-\mathrm{UTC}| < 0.9\ \mathrm{s}$</span>、`秒长均匀但时刻阶跃不连续`、`北京时间 = UTC + 8h`
 * **考场标准定义（4 分满分版）**：协调世界时是兼顾原子时高均匀秒长与世界时贴近地球自转时刻而建立的国际通用标准时间系统。**UTC 的秒长严格等于国际原子时 TAI 的秒长**；在时刻上通过人为增减整秒的**闰秒（跳秒）机制**，始终维持其与世界时 UT1 之差满足 **$\lvert \mathrm{UT1} - \mathrm{UTC} \rvert < 0.9\ \mathrm{s}$**。因此 UTC 是**秒长均匀但时刻阶跃不连续**的时间系统，我国“北京时间”等于 $\mathrm{UTC} + 8^{\mathrm{h}}$。
 * **【4 分采分拆解】**：① 秒长严格等于 TAI 秒长（1 分）；② 时刻采用闰秒/跳秒机制（1 分）；③ 保持 $\lvert \mathrm{UT1}-\mathrm{UTC} \rvert < 0.9\ \mathrm{s}$（1 分）；④ 秒长均匀但时刻不连续，北京时间 $= \mathrm{UTC} + 8^{\mathrm{h}}$（1 分）。
 
@@ -176,13 +177,13 @@
 
 ### 1.18 观测时段、独立基线、必要基线与多余基线 [作业6]
 
-* **得分关键词**：`$N$ 台仪器每时段独立基线 $N-1$ 条$`、`$B_I = S(N-1)$`、`$B_N = n-1$`、`$B_R = B_I - B_N$`
+* **得分关键词**：<span class="kw-math">$N$ 台仪器每时段独立基线 $N-1$ 条</span>、<span class="kw-math">$B_I = S(N-1)$</span>、<span class="kw-math">$B_N = n-1$</span>、<span class="kw-math">$B_R = B_I - B_N$</span>
 * **考场标准定义（4 分满分版）**：测站一次连续开机至停机观测的时间段称为**观测时段**。设全网 $n$ 个点、用 $N$ 台接收机同步施测 $S$ 个时段：每时段总基线 $\frac{N(N-1)}{2}$ 条，其中线性无关的**独立基线**仅有 **$N-1$** 条，全网独立基线总数 **$B_I = S(N-1)$**；唯一确定 $n$ 个点相对位置所需的最小独立基线数称为**必要基线数 $B_N = n-1$**；用于构成异步闭合环平差检核的**多余基线数 $B_R = B_I - B_N = S(N-1) - (n-1)$**。
 * **【4 分采分拆解】**：① 观测时段为同步开机至停机观测单元（1 分）；② 每时段 $N$ 机仅含 $N-1$ 条独立基线，$B_I = S(N-1)$（1 分）；③ 必要基线数 $B_N = n-1$（1 分）；④ 多余基线数 $B_R = B_I - B_N$（不可用总基线数相减）（1 分）。
 
 ### 1.19 大地高（$H$）、正高（$H_g$）、正常高（$H_\gamma$）与高程异常（$\zeta$）[课堂作业]
 
-* **得分关键词**：`大地高沿法线至椭球面`、`正高沿铅垂线至大地水准面`、`正常高沿铅垂线至似大地水准面（我国法定）`、`$H = H_\gamma + \zeta$`
+* **得分关键词**：`大地高沿法线至椭球面`、`正高沿铅垂线至大地水准面`、`正常高沿铅垂线至似大地水准面（我国法定）`、<span class="kw-math">$H = H_\gamma + \zeta$</span>
 * **考场标准定义（4 分满分版）**：**大地高 $H$** 是地面点沿参考椭球法线至**参考椭球面**的纯几何距离（GNSS 直接测得）；**正高 $H_g$** 沿真实铅垂线至**大地水准面**（$H = H_g + N$，$N$ 为大地水准面差距）；**正常高 $H_\gamma$** 沿铅垂线至**似大地水准面**（我国 1985 国家高程基准法定系统）；似大地水准面高出参考椭球面的距离称为**高程异常 $\zeta$**，三者满足核心公式 **$H = H_\gamma + \zeta$**（$\zeta = H - H_\gamma$）。
 * **【4 分采分拆解】**：① 大地高沿法线至参考椭球面（1 分）；② 正高至大地水准面、正常高至似大地水准面（我国法定）（1 分）；③ 写出高程异常 $\zeta$ 定义及公式 $H = H_\gamma + \zeta$（1 分）；④ 垂线偏差极小，高程加减可忽略不平行误差（1 分）。
 

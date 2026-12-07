@@ -5,7 +5,7 @@
  1. 恰好 1 处 review-ui.css 链接 + 1 处 review-ui.js（defer），且都位于 </head> 之前；
  2. review-ui.js 位于 KaTeX / auto-render 脚本之后（defer 顺序）；
  3. <script type="text/plain" id="md-raw"> 恰好 1 个（可选 --base 指定 git 基线比对字节一致性）；
- 4. 正文 HTML 及 md-raw 扫描：不得出现未渲染的 <rect、<path、<svg 或裸露 <!-- 注释（且 <svg> 内无空行、无 >2 空格缩进、无弯引号属性）；
+ 4. 正文 HTML 及 md-raw 扫描：不得出现未渲染的 <rect、<path、<svg 或裸露 <!-- 注释（且 <svg> 内无空行、无 >2 空格缩进、无弯引号属性），且 <code> 标签/反引号行内代码内不得包含成对 $ 公式定界符；
  5. 渲染管线顺序：占位符保护 $$ → $ → marked.parse → 还原 → renderMathInElement；
  6. 相对路径指向的 assets 文件存在。
 另检查：全部页面覆盖、总目录页链接均有效、review-ui.js 不含对渲染函数的改写；若存在 public/review 构建产物，一并扫描其正文文本。
@@ -36,6 +36,10 @@ HTML_BLOCK_START_RE = re.compile(
 FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 CURLY_QUOTE_RE = re.compile(r"[\u201c\u201d\u2018\u2019]")
 SVG_TAG_RE = re.compile(r"<(?:svg|defs|marker|rect|path|line|text|g|circle|ellipse|polygon|polyline)\b[^>]*>", re.I)
+SCRIPT_STYLE_RE = re.compile(r"<(?:script|style)\b[^>]*>.*?</(?:script|style)>", re.I | re.S)
+CODE_TAG_MATH_RE = re.compile(r"<code\b[^>]*>[^<]*\$[^<\n]+\$[^<]*</code>", re.I)
+INLINE_CODE_SPAN_RE = re.compile(r"`[^`\n]+`")
+PAIR_DOLLAR_RE = re.compile(r"\$[^$\n]+\$")
 
 # 动态校验：每个课程目录均至少包含 1 个复习页面，且与 index.html 条目数完全一致（可用 --expected 指定固定页数）
 errors = []
@@ -82,6 +86,12 @@ def check_html_body_text(rel, html_text):
         err(f"{rel}: HTML 正文文本中出现未渲染标签 {parser.leaks[0]!r}")
 
 
+def check_html_code_math(rel, html_text):
+    body_only = SCRIPT_STYLE_RE.sub("", html_text)
+    for m in CODE_TAG_MATH_RE.finditer(body_only):
+        err(f"{rel}: <code> 标签内包含未渲染公式定界符 {m.group(0)!r}")
+
+
 def check_md_raw_svg_html(rel, md_raw):
     in_fence = False
     fence_char = ""
@@ -102,6 +112,13 @@ def check_md_raw_svg_html(rel, md_raw):
             continue
         if in_fence:
             continue
+
+        for sp in INLINE_CODE_SPAN_RE.finditer(line):
+            if PAIR_DOLLAR_RE.search(sp.group(0)):
+                err(f"{rel}: md-raw 第 {lineno} 行：反引号行内代码内包含成对 $ 公式定界符 {sp.group(0)!r}")
+        cm = CODE_TAG_MATH_RE.search(line)
+        if cm:
+            err(f"{rel}: md-raw 第 {lineno} 行：<code> 标签内包含成对 $ 公式定界符 {cm.group(0)!r}")
 
         if line.strip() == "":
             if in_svg:
@@ -182,6 +199,7 @@ def check_page(p, base):
 
     text = data.decode("utf-8")
     check_html_body_text(rel, text)
+    check_html_code_math(rel, text)
     if raws:
         check_md_raw_svg_html(rel, raws[0].decode("utf-8"))
     inline = text[text.find("</script>", text.find('id="md-raw"')):]
@@ -253,6 +271,7 @@ def main():
             brel = bp.relative_to(REPO).as_posix()
             btext = bp.read_text(encoding="utf-8")
             check_html_body_text(brel, btext)
+            check_html_code_math(brel, btext)
             bm = RAW_RE.search(bp.read_bytes())
             if bm:
                 check_md_raw_svg_html(brel, bm.group(1).decode("utf-8"))
