@@ -204,7 +204,7 @@ x, y = rasterio.transform.xy(transform, rr[keep], cc[keep], offset="center")
 lines = [f"P{i:04d},,{e:.3f},{n:.3f},{z:.3f}\r\n" for i, (e, n, z) in enumerate(zip(x, y, dem[rr[keep], cc[keep]]), 1)]
 ```
 
-几个容易踩坑的细节都被显式处理：**东坐标在前**（CASS 的 X 为 Easting，与测量坐标系 X 北向的习惯相反）、**像元中心而非左上角**、**纯 ASCII + CRLF** 换行（避免 CASS 展点时编码/换行解析失败）。最终将 172 万个有效 DEM 格网值压缩到**千点量级**的规则高程点，数据量缩减三个数量级以上，可直接在南方 CASS 中"展高程点"使用。
+几个容易踩坑的细节都被显式处理：**东坐标在前**（CASS 的 X 为 Easting，与测量坐标系 X 北向的习惯相反）、**像元中心而非左上角**、**纯 ASCII + CRLF** 换行（避免 CASS 展点时编码/换行解析失败）。最终将 172 万个有效 DEM 格网值压缩到 **1,028 个**规则高程点，数据量缩减三个数量级以上，可直接在南方 CASS 中"展高程点"使用。
 
 ## 4. 下游 1:500 DLG 数字线划图采集与成图闭环
 
